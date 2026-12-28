@@ -22,7 +22,7 @@ The apps today: [Ram-Ming](https://github.com/ATLAS-XV/Ram-Ming), [Sys-Torming](
 
 ## Good to know
 
-- Ram-Ming and Sys-Torming come with an installer of their own. It opens after the download, and you finish there. Rec-Koning goes into its place directly.
+- Ram-Ming and Rec-Koning go into their place directly. Sys-Torming still opens its own installer after the download, and you finish there.
 - Each app still asks for your yes to its own terms, when it has any.
 - A copy that you unzipped yourself somewhere is not found. Only installed apps are.
 - When you remove Com-Manding, the apps stay. Remove Rec-Koning from inside Com-Manding first if you want it gone too: it is not in the list of Windows Settings.
