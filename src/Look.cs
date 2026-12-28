@@ -9,6 +9,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
 using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace ComManding
 {
@@ -144,11 +145,23 @@ namespace ComManding
         }
     }
 
-    /// <summary>The rank: a chevron for each app, in its colour once it is here. The more you have, the higher the rank.</summary>
+    /// <summary>The rank: a chevron of armour for each app, in its colour once it is here. The more you have, the higher the rank.
+    /// A calm wave of colour climbs through them, and runs along the pieces of each one from the middle to the ends.</summary>
     public sealed class Rank : FrameworkElement
     {
+        static readonly Color Back = Paint.C("#0D1115"), Grey = Paint.C("#808080"), Bare = Paint.C("#5A6875");
+        const double Round = 4.2; // seconds from one wave to the next
         IList<Ship> ships = new Ship[0];
         string shown = "";
+        readonly DispatcherTimer beat = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(33) };
+        readonly Stopwatch clock = new Stopwatch(); // stands while nothing moves, so that the wave goes on where it stopped
+        bool still;
+
+        public Rank()
+        {
+            beat.Tick += delegate { InvalidateVisual(); };
+            IsVisibleChanged += delegate { Set(); };
+        }
 
         public void Show(IList<Ship> all)
         {
@@ -158,19 +171,86 @@ namespace ComManding
             InvalidateVisual();
         }
 
+        /// <summary>While nobody sees it, nothing moves.</summary>
+        public bool Still { set { if (still == value) return; still = value; Set(); } }
+
+        void Set()
+        {
+            bool move = IsVisible && !still && SystemParameters.ClientAreaAnimation;
+            if (move == beat.IsEnabled) return;
+            if (move) { clock.Start(); beat.Start(); } else { beat.Stop(); clock.Stop(); }
+        }
+
+        readonly Dictionary<string, Geometry> signs = new Dictionary<string, Geometry>();
+        Geometry Sign(Item i)
+        {
+            Geometry g;
+            if (!signs.TryGetValue(i.Sign, out g)) signs[i.Sign] = g = Paint.Sign(i);
+            return g;
+        }
+
+        static Color Mix(Color a, Color b, double t) { return Color.FromRgb((byte)(a.R + (b.R - a.R) * t), (byte)(a.G + (b.G - a.G) * t), (byte)(a.B + (b.B - a.B) * t)); }
+
+        static void Band(DrawingContext d, Brush b, double x, double y, double slope, int side, double from, double to, double thick)
+        {
+            // a piece of one side: its ends stand upright, its long edges follow the slope
+            d.DrawGeometry(b, null, Paint.Poly(x + side * from, y + from * slope, x + side * to, y + to * slope, x + side * to, y + to * slope + thick, x + side * from, y + from * slope + thick));
+        }
+
+        static void Edge(DrawingContext d, Color c, double wide, double x, double y, double slope, int side, double from, double to)
+        {
+            Pen p = new Pen(Paint.B(c), wide); p.Freeze();
+            d.DrawLine(p, new Point(x + side * from, y + from * slope), new Point(x + side * to, y + to * slope));
+        }
+
         protected override void OnRender(DrawingContext d)
         {
             double w = ActualWidth, h = ActualHeight;
             int n = ships.Count;
-            if (n == 0 || w < 40 || h < 40) return;
-            // each one is as wide as the column, unless there are too many for the height
-            double thick = Math.Min(38, h / (n * 1.36 + 1.7)), rise = thick * 1.75, step = thick * 1.36, half = Math.Min(w / 2, thick * 4), x = half, y = h - (step * (n - 1) + rise + thick);
-            for (int i = 0; i < n; i++)
+            if (n == 0 || w < 40 || h < 60) return;
+            const double slope = .36;
+            double half = Math.Min(w / 2, 156) - 2, rise = half * slope, x = half + 2, time = .9 + clock.Elapsed.TotalSeconds, turn = 2 * Math.PI;
+            double step = Math.Min(92, (h - rise - 14) / (n - .36)), thick = step * .64, first = h - rise - thick - 8, key = Math.Min(24, thick * .52); // the top of the lowest one
+
+            const int cells = 9;
+            for (int row = 0; row < n; row++)
             {
-                double top = y + step * i; // the first app is at the bottom, as the first chevron of a soldier
-                Ship s = ships[n - 1 - i];
-                Geometry g = Paint.Poly(x, top, x + half, top + rise, x + half, top + rise + thick, x, top + thick, x - half, top + rise + thick, x - half, top + rise);
-                if (s.Here != null) d.DrawGeometry(Paint.B(s.Item.Color), null, g); else d.DrawGeometry(Paint.Steel, null, g);
+                Ship s = ships[row]; // the first app is at the bottom, as the first chevron of a soldier
+                bool here = s.Here != null;
+                Color c = here ? Mix(Paint.C(s.Item.Color), Grey, .1) : Bare;
+                double y = first - step * row, tail = half - 13;
+                foreach (int side in new[] { -1, 1 })
+                {
+                    double face = side < 0 ? 1 : .74; // one side turns away from the light: that gives the fold in the middle
+                    Band(d, Paint.B(Mix(Back, c, .15 * face)), x, y, slope, side, 0, tail, thick);
+                    double wide = (tail - 5 - key) / cells;
+                    for (int i = 0; i < cells; i++)
+                    {
+                        double at = (i + .5) / cells, wave = Math.Pow(.5 + .5 * Math.Cos(((double)row / n + at * .42 - time / Round) * turn), 1.9);
+                        double from = key + 2.5 + i * wide, to = from + wide - 2.6;
+                        if (!here) { Band(d, Paint.B(Mix(Back, c, (.2 + .14 * wave) * face)), x, y + 4, slope, side, from, to, thick - 8); continue; }
+                        Band(d, Paint.B(Mix(Back, c, (.27 + .45 * wave) * face)), x, y + 4, slope, side, from, to, thick - 8);
+                        Band(d, Paint.B(Mix(Back, c, (.4 + .5 * wave) * face)), x, y + 4, slope, side, from, to, 2.2); // the lit rim of each piece
+                    }
+                    double end = Math.Pow(.5 + .5 * Math.Cos(((double)row / n + .46 - time / Round) * turn), 1.9);
+                    Band(d, Paint.B(Mix(Back, c, (.24 + .4 * end) * face)), x, y, slope, side, tail + 4, tail + 7, thick); // two bars close each side
+                    Band(d, Paint.B(Mix(Back, c, (.18 + .3 * end) * face)), x, y, slope, side, tail + 10, tail + 12, thick);
+                    double first0 = Math.Pow(.5 + .5 * Math.Cos(((double)row / n - time / Round) * turn), 1.9); // the wave starts here, at the sign
+                    Band(d, Paint.B(Mix(Back, c, (here ? .5 + .32 * first0 : .22 + .1 * first0) * (side < 0 ? 1 : .9))), x, y, slope, side, 0, key - 1, thick);
+                    Edge(d, Mix(Back, c, (here ? .62 : .34) * face), 1.1, x, y, slope, side, key, tail);
+                    // below it a thin line, and on that a spark of colour that runs outwards with the wave
+                    Edge(d, Mix(Back, c, .2 * face), 1, x, y + thick + 5, slope, side, 0, half);
+                    double run = (time / Round - (double)row / n) % 1; if (run < 0) run += 1;
+                    double head = run / .5 * (half + 34);
+                    if (here && head < half + 34) Edge(d, Mix(Back, c, .78 * face), 1.6, x, y + thick + 5, slope, side, Math.Max(0, head - 34), Math.Min(half, head));
+                }
+                Geometry sign = Sign(s.Item);
+                if (sign == null) continue;
+                double size = key * 1.62; // whose chevron it is
+                d.PushTransform(new TranslateTransform(x - size / 2, y + thick / 2 - size / 2 + key * slope * .5));
+                d.PushTransform(new ScaleTransform(size / 256, size / 256));
+                d.DrawGeometry(Paint.B(here ? Paint.C(s.Item.Ink) : Mix(Back, Bare, .7)), null, sign);
+                d.Pop(); d.Pop();
             }
         }
     }

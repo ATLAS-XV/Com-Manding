@@ -96,6 +96,7 @@ namespace ComManding
         readonly ObservableCollection<Card> cards = new ObservableCollection<Card>();
         readonly DispatcherTimer eye = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
         bool loading, due;
+        DateTime left;
         Action<bool> answer;
 
         T Get<T>(string name) where T : class
@@ -141,7 +142,7 @@ namespace ComManding
             Get<RadioButton>("LangEl").Checked += delegate { if (!loading) speak("el"); };
             Get<RadioButton>("LangEn").Checked += delegate { if (!loading) speak("en"); };
             W.PreviewKeyDown += (o, a) => { if (a.Key == Key.Escape && answer != null) { Answer(false); a.Handled = true; } };
-            W.StateChanged += delegate { Edges(); };
+            W.StateChanged += delegate { Edges(); Rest(); };
             W.SourceInitialized += delegate
             {
                 IntPtr h = new WindowInteropHelper(W).Handle;
@@ -151,12 +152,16 @@ namespace ComManding
                 DwmSetWindowAttribute(h, 34, ref edge, 4);
             };
             fleet.Changed = Later;
-            W.Activated += delegate { fleet.Look(); Refresh(); if ((DateTime.Now - fleet.Checked).TotalMinutes > 30 && fleet.Trouble == "") fleet.Check(); };
-            eye.Tick += delegate { if (W.WindowState != WindowState.Minimized) { fleet.Look(); Refresh(); } }; // an app can be removed in Windows Settings meanwhile
+            W.Activated += delegate { Rest(); fleet.Look(); Refresh(); if ((DateTime.Now - fleet.Checked).TotalMinutes > 30 && fleet.Trouble == "") fleet.Check(); };
+            W.Deactivated += delegate { left = DateTime.UtcNow; };
+            eye.Tick += delegate { Rest(); if (W.WindowState != WindowState.Minimized) { fleet.Look(); Refresh(); } }; // an app can be removed in Windows Settings meanwhile
             W.Closed += delegate { eye.Stop(); };
             eye.Start();
             Refresh();
         }
+
+        /// <summary>The wave costs a little, so it stops when you have turned to something else, such as a game.</summary>
+        void Rest() { Get<Rank>("Rank").Still = W.WindowState == WindowState.Minimized || (!W.IsActive && (DateTime.UtcNow - left).TotalSeconds > 20); }
 
         void Edges()
         {
