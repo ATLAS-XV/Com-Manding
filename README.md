@@ -16,6 +16,7 @@ All apps of ATLAS-XV in one window: get them, keep them up to date and open them
 - **One button for all:** first it takes the new versions, then what you do not have yet
 - **New apps show up by themselves:** the list comes from the website
 - **It checks what it downloads:** a file that differs from the checksum on GitHub is deleted and never opened
+- **It updates itself:** when a newer Com-Manding is out, the installed copy takes it, after the same check
 - **It rests when you do:** no icon next to the clock, nothing that starts with Windows. When you close it, nothing of it runs
 
 The apps today: [Ram-Ming](https://github.com/ATLAS-XV/Ram-Ming), [Sys-Torming](https://github.com/ATLAS-XV/Sys-Torming), [Rec-Koning](https://github.com/ATLAS-XV/Rec-Koning) and [Cap-Turing](https://github.com/ATLAS-XV/Cap-Turing).
@@ -33,7 +34,7 @@ The apps today: [Ram-Ming](https://github.com/ATLAS-XV/Ram-Ming), [Sys-Torming](
 2. Double-click it and choose Install.
 3. Choose Open Com-Manding. From then on you find it in the Start menu.
 
-You need Windows 11, or Windows 10 version 22H2, on an ordinary 64-bit PC (Intel or AMD). It is installed for you only, in `%LOCALAPPDATA%\Programs\Com-Manding`, and needs no administrator. It updates itself when you press the link in its window.
+You need Windows 11, or Windows 10 version 22H2, on an ordinary 64-bit PC (Intel or AMD). It is installed for you only, in `%LOCALAPPDATA%\Programs\Com-Manding`, and needs no administrator. When a newer version is out, the installed copy updates itself. The file is checked first: only HTTPS, only GitHub, and only if the size and the SHA-256 match.
 
 **To remove it**, open Windows Settings, Apps, Installed apps (Apps & features in Windows 10), and choose Uninstall next to Com-Manding.
 
@@ -47,7 +48,7 @@ If the two differ, delete the file. If they match and you trust this page, choos
 
 ## Privacy
 
-Com-Manding goes online only while it is open: it asks `ram-ming.github.io` for the list of apps and GitHub for their versions, and downloads what you choose from GitHub. Both see your internet address, as with any page you open, and [the privacy statement of GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to both. It sends nothing about you, your PC or the apps you have. There is no account and no tracking.
+Com-Manding goes online only while it is open: it asks `ram-ming.github.io` for the list of apps and GitHub for their versions, downloads what you choose from GitHub, and takes a newer Com-Manding for itself. Both see your internet address, as with any page you open, and [the privacy statement of GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to both. It sends nothing about you, your PC or the apps you have. There is no account and no tracking.
 
 On your PC it keeps the language you chose and the last list of apps, in `%LOCALAPPDATA%\Com-Manding`.
 

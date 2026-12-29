@@ -190,6 +190,28 @@ namespace ComManding
             f.Get(one); Until(() => !one.Busy, 8000);
             Ok(one.Phase == Phase.Problem && one.Here == null && !Directory.Exists(Path.Combine(at.Programs, "One-Two")), "a changed file is never put in place: " + one.Why);
 
+            s.Page("repos/ATLAS-XV/Com-Manding/releases", "[" + Version("v1.2.0", "Com-Manding-Setup.exe", program.Length, Hash(program), "ATLAS-XV/Com-Manding") + "]");
+            s.Page("setup.exe", program);
+            check();
+            f.Self.New.Url = s.Url + "setup.exe";
+            Ok(f.Self.Behind && f.Self.Here.Major == 1 && f.Self.Here.Minor == 0, "sees that Com-Manding itself is behind");
+            bool ran = false;
+            f.Run = file => { ran = true; return Process.Start(new ProcessStartInfo(file, "0") { UseShellExecute = false, CreateNoWindow = true }); };
+            f.MaybeSelf();
+            Ok(!ran && !f.Self.Busy, "a copy that is not the installed one does not update itself");
+            f.AutoSelf = true;
+            f.Self.New.Sha = new string('0', 64);
+            f.MaybeSelf();
+            Ok(Until(() => !f.Self.Busy, 8000) && !ran && f.Self.Phase == Phase.Problem, "auto-update refuses a file whose checksum does not match: " + f.Self.Why);
+            f.Self.Phase = Phase.Still; f.Self.Why = "";
+            f.Self.New.Sha = Hash(program);
+            f.Self.New.Version = new Version(1, 0, 0);
+            f.MaybeSelf();
+            Ok(!ran && !f.Self.Busy, "does not take a version that is not newer");
+            f.Self.New.Version = new Version(1, 2, 0);
+            f.MaybeSelf();
+            Ok(Until(() => ran && !f.Self.Busy, 8000) && f.Self.Phase == Phase.Still, "the installed copy takes a newer Com-Manding by itself: " + f.Self.Why);
+
             s.Answer("repos/ATLAS-XV/One-Two/releases", "403 Forbidden", ""); check();
             Ok(f.Trouble.Contains("break") && f.Ships.Count == 2, "GitHub has enough: " + f.Trouble);
             s.Stop(); check();

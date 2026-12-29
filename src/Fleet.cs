@@ -66,6 +66,7 @@ namespace ComManding
         public readonly Ship Self;                    // Com-Manding itself
         public Action Changed = delegate { };         // comes from any thread
         public Func<string, Process> Run;             // starts a finished setup. Tests put something else here
+        public bool AutoSelf;                         // this process is the installed copy: a newer Com-Manding is taken by itself
         public volatile bool Checking;
         public volatile string Trouble = "";          // why the last look at GitHub did not work
         public DateTime Checked;                      // when it last did
@@ -145,6 +146,7 @@ namespace ComManding
             ThreadPool.QueueUserWorkItem(delegate
             {
                 string trouble = "";
+                bool looked = false;
                 try
                 {
                     try
@@ -174,13 +176,27 @@ namespace ComManding
                             break; // the others would say the same
                         }
                     }
-                    if (trouble == "" && answers > 0) Checked = DateTime.Now;
+                    if (trouble == "" && answers > 0) { Checked = DateTime.Now; looked = true; }
                 }
                 finally { Trouble = trouble; Checking = false; Changed(); }
+                if (looked) MaybeSelf();
             });
         }
 
+        /// <summary>The installed copy takes a newer Com-Manding by itself. A copy that was only unpacked does not. After a failed try it waits for you.</summary>
+        public void MaybeSelf()
+        {
+            if (Demo || !AutoSelf || Self.Busy || !Self.Behind || Self.Phase == Phase.Problem) return;
+            Get(Self);
+        }
+
         static bool Expected(Exception ex) { return ex is System.Net.WebException || ex is IOException || ex is WrongFile || ex is UnauthorizedAccessException; }
+
+        /// <summary>A release that can be checked: a version, a size, a SHA-256, and an address. Without those it is not taken.</summary>
+        static bool Sound(Release r)
+        {
+            return r != null && r.Version != null && r.Size > 0 && r.Sha != null && System.Text.RegularExpressions.Regex.IsMatch(r.Sha, @"\A[0-9a-f]{64}\z") && !string.IsNullOrEmpty(r.Url);
+        }
 
         void Keep(string json)
         {
@@ -207,6 +223,7 @@ namespace ComManding
             {
                 if (s.Stop) throw new Stopped();
                 Release r = s.New;
+                if (!Sound(r) || (s == Self && (Self.Here == null || r.Version <= Self.Here))) throw new WrongFile(L.T("The file is not the one that GitHub describes|Το αρχείο δεν είναι αυτό που περιγράφει το GitHub"));
                 s.Phase = Phase.Getting; Changed();
                 using (FileStream f = Net.Take(r, file, n => { s.Share = (double)n / Math.Max(1, r.Size); Changed(); }, () => s.Stop))
                 {

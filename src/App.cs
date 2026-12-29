@@ -61,6 +61,9 @@ namespace ComManding
                 if (!first) { show.Set(); return; } // already open: just show it
                 Version own = Assembly.GetExecutingAssembly().GetName().Version;
                 Fleet fleet = new Fleet(new Net(), at, Part("apps.json"), new Version(own.Major, own.Minor, own.Build));
+                string here = Path.GetFullPath(Assembly.GetExecutingAssembly().Location);
+                string home = Path.GetFullPath(Path.Combine(at.Programs, "Com-Manding", "Com-Manding.exe"));
+                fleet.AutoSelf = !demo && string.Equals(here, home, StringComparison.OrdinalIgnoreCase);
                 if (demo) Demo.Fill(fleet);
                 fleet.Sweep();
 
