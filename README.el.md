@@ -19,14 +19,14 @@
 - **Ενημερώνεται μόνο του:** όταν βγει νεότερο Com-Manding, το εγκατεστημένο αντίγραφο το παίρνει, μετά τον ίδιο έλεγχο
 - **Ξεκουράζεται μαζί σου:** χωρίς εικονίδιο δίπλα στο ρολόι, χωρίς έναρξη με τα Windows. Όταν το κλείνεις, δεν τρέχει τίποτα δικό του
 
-Οι εφαρμογές σήμερα: [Ram-Ming](https://github.com/ATLAS-XV/Ram-Ming), [Sys-Torming](https://github.com/ATLAS-XV/Sys-Torming), [Rec-Koning](https://github.com/ATLAS-XV/Rec-Koning) και [Cap-Turing](https://github.com/ATLAS-XV/Cap-Turing).
+Οι εφαρμογές σήμερα: [Ram-Ming](https://github.com/ATLAS-XV/Ram-Ming), [Sys-Torming](https://github.com/ATLAS-XV/Sys-Torming), [Rec-Koning](https://github.com/ATLAS-XV/Rec-Koning), [Cap-Turing](https://github.com/ATLAS-XV/Cap-Turing) και [Missile-Ing](https://github.com/ATLAS-XV/Missile-Ing).
 
 ## Καλό είναι να ξέρεις
 
 - Φτάνει ένα κλικ για κάθε εφαρμογή. Αν κάτι εμποδίζει μια εγκατάσταση, ανοίγει ο installer της εφαρμογής και λέει τι.
 - Κάθε εφαρμογή ζητάει ακόμα το ναι σου στους δικούς της όρους, όταν έχει.
 - Αντίγραφο που αποσυμπίεσες εσύ κάπου δεν το βρίσκει. Βρίσκει μόνο εγκατεστημένες εφαρμογές.
-- Όταν αφαιρείς το Com-Manding, οι εφαρμογές μένουν. Αν θέλεις να φύγουν και το Rec-Koning ή το Cap-Turing, αφαίρεσέ τα πρώτα μέσα από το Com-Manding: δεν είναι στη λίστα των Ρυθμίσεων των Windows.
+- Όταν αφαιρείς το Com-Manding, οι εφαρμογές μένουν. Αν θέλεις να φύγουν και το Rec-Koning, το Cap-Turing ή το Missile-Ing, αφαίρεσέ τα πρώτα μέσα από το Com-Manding: δεν είναι στη λίστα των Ρυθμίσεων των Windows.
 
 ## Λήψη
 

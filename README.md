@@ -19,14 +19,14 @@ All apps of ATLAS-XV in one window: get them, keep them up to date and open them
 - **It updates itself:** when a newer Com-Manding is out, the installed copy takes it, after the same check
 - **It rests when you do:** no icon next to the clock, nothing that starts with Windows. When you close it, nothing of it runs
 
-The apps today: [Ram-Ming](https://github.com/ATLAS-XV/Ram-Ming), [Sys-Torming](https://github.com/ATLAS-XV/Sys-Torming), [Rec-Koning](https://github.com/ATLAS-XV/Rec-Koning) and [Cap-Turing](https://github.com/ATLAS-XV/Cap-Turing).
+The apps today: [Ram-Ming](https://github.com/ATLAS-XV/Ram-Ming), [Sys-Torming](https://github.com/ATLAS-XV/Sys-Torming), [Rec-Koning](https://github.com/ATLAS-XV/Rec-Koning), [Cap-Turing](https://github.com/ATLAS-XV/Cap-Turing) and [Missile-Ing](https://github.com/ATLAS-XV/Missile-Ing).
 
 ## Good to know
 
 - One click is enough for each app. If something is in the way of an installation, the installer of the app opens and says what.
 - Each app still asks for your yes to its own terms, when it has any.
 - A copy that you unzipped yourself somewhere is not found. Only installed apps are.
-- When you remove Com-Manding, the apps stay. Remove Rec-Koning and Cap-Turing from inside Com-Manding first if you want them gone too: they are not in the list of Windows Settings.
+- When you remove Com-Manding, the apps stay. Remove Rec-Koning, Cap-Turing and Missile-Ing from inside Com-Manding first if you want them gone too: they are not in the list of Windows Settings.
 
 ## Download
 

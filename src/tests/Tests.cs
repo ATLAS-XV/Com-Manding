@@ -89,7 +89,7 @@ namespace ComManding
         static void Lists()
         {
             List<Item> real = Catalog.Read(BuiltIn());
-            Ok(real != null && real.Count == 4 && real.All(i => i.Repo.StartsWith("ATLAS-XV/") && i.Line.Contains('|') && i.About.Contains('|')) && real.Count(i => i.Setup) == 2, "the list that comes along makes sense: " + (real == null ? "" : string.Join(", ", real.Select(i => i.Name))));
+            Ok(real != null && real.Count == 5 && real.All(i => i.Repo.StartsWith("ATLAS-XV/") && i.Line.Contains('|') && i.About.Contains('|')) && real.Count(i => i.Setup) == 2, "the list that comes along makes sense: " + (real == null ? "" : string.Join(", ", real.Select(i => i.Name))));
             Ok(Catalog.Read(List(App())) != null && Catalog.Read(List(App()))[0].Exe == "One-Two.exe", "an app from outside is read");
             foreach (var bad in new[] { new[] { "ATLAS-XV/One-Two", "evil/One-Two" }, new[] { "ATLAS-XV/One-Two", "ATLAS-XV/../evil/x" }, new[] { "One-Two.exe", "One-Two.bat" }, new[] { "One-Two.exe", "..\\\\x.exe" }, new[] { "https://ram-ming.github.io/one/", "https://evil.example/" }, new[] { "https://ram-ming.github.io/one/", "https://ram-ming.github.io.evil.example/" },
                 new[] { "M1 1h2v2z", "script" }, new[] { "\"One-Two\"", "\"Com-Manding\"" }, new[] { "\"One-Two\"", "\"..\"" }, new[] { "\"One-Two\"", "\"C:\\\\Windows\"" }, new[] { "#112233", "red" }, new[] { "\"program\"", "\"script\"" }, new[] { "\"A|Α\"", "\"A\\u202E|Α\"" } })
@@ -149,7 +149,7 @@ namespace ComManding
             Action<string> publish = v => { foreach (string a in new[] { "One-Two", "Three-Four" }) s.Page("repos/ATLAS-XV/" + a + "/releases", "[" + Version(v, a + ".exe", program.Length, Hash(program), "ATLAS-XV/" + a) + "]"); };
             publish("v1.0.0");
             Fleet f = new Fleet(n, at, BuiltIn(), new Version(1, 0, 0));
-            Ok(f.Ships.Count == 4 && f.Ships.All(x => x.Here == null), "starts with the list that comes along");
+            Ok(f.Ships.Count == 5 && f.Ships.All(x => x.Here == null), "starts with the list that comes along");
             Action check = delegate { f.Check(); Until(() => !f.Checking, 8000); foreach (Ship x in f.Ships) if (x.New != null) x.New.Url = s.Url + "one.exe"; };
             check();
             Ok(f.Trouble == "" && f.Ships.Count == 2 && f.Ships.All(x => x.New != null && x.Wants && !x.Behind) && f.Self.New == null, "takes the new list and finds the versions: " + f.Trouble);
@@ -219,7 +219,7 @@ namespace ComManding
             Fleet g = new Fleet(n, at, BuiltIn(), new Version(1, 0, 0));
             Ok(g.Ships.Count == 2 && g.Ships[0].Item.Name == "One-Two", "remembers the last list for the next time");
             File.WriteAllText(at.List, "{ broken");
-            Ok(new Fleet(n, at, BuiltIn(), new Version(1, 0, 0)).Ships.Count == 4, "a broken one is no harm");
+            Ok(new Fleet(n, at, BuiltIn(), new Version(1, 0, 0)).Ships.Count == 5, "a broken one is no harm");
         }
 
         static void Installs(string dir, string fake)
