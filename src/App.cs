@@ -115,7 +115,7 @@ namespace ComManding
             int n = 0;
             foreach (Ship s in f.Ships)
             {
-                s.New = new Release { Version = new Version(1, 4 - n, n), Size = 1500000 - 560000 * n, Url = "", Sha = "" };
+                s.New = new Release { Version = new Version(1, 4, n), Size = 1500000 / (n + 1), Url = "", Sha = "" };
                 s.Here = n == 0 ? s.New.Version : n == 1 ? new Version(1, 2, 0) : null;
                 s.Program = null;
                 n++;
