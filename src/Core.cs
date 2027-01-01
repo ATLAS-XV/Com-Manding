@@ -105,7 +105,7 @@ namespace ComManding
                         Id = Text(d, "id", "[a-z0-9-]{1,40}"), Name = Text(d, "name", @"[A-Za-z0-9][A-Za-z0-9 .-]{0,38}[A-Za-z0-9]"),
                         Repo = Text(d, "repo", Regex.Escape(Owner) + @"[A-Za-z0-9][A-Za-z0-9._-]{0,99}"), File = Text(d, "file", @"[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.exe"),
                         Setup = Text(d, "kind", "setup|program") == "setup", Line = Text(d, "line", words), About = Text(d, "about", words),
-                        Page = Text(d, "page", @"https://(?:ram-ming\.github\.io|github\.com/ATLAS-XV)/[A-Za-z0-9._/-]{0,100}"),
+                        Page = Text(d, "page", @"https://(?:ram-ming\.github\.io|darkhorizonproject\.com|github\.com/ATLAS-XV)/[A-Za-z0-9._/-]{0,100}"),
                         Color = Text(d, "color", colour), Ink = Text(d, "ink", colour), Sign = Text(d, "sign", @"[MmLlHhVvAaCcQqZz0-9 ,.-]{3,4000}")
                     };
                     i.Exe = Text(d, "exe", @"[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.exe", false) ?? i.Name + ".exe";

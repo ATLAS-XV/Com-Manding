@@ -123,7 +123,7 @@ namespace ComManding
             Click("Shut", delegate { W.Close(); });
             Click("Again", delegate { fleet.Look(); fleet.Check(); });
             Click("SelfUpdate", delegate { fleet.Get(fleet.Self); });
-            Click("Site", delegate { Go("https://ram-ming.github.io/"); });
+            Click("Site", delegate { Go("https://darkhorizonproject.com/"); });
             Click("Code", delegate { Go("https://github.com/ATLAS-XV/Com-Manding"); });
             Click("About", About);
             Click("All", delegate { foreach (Ship s in Next()) fleet.Get(s); });

@@ -17,8 +17,8 @@ namespace ComManding
     public sealed class Net
     {
         // Tests point these at a small server of their own.
-        public string List = "https://ram-ming.github.io/apps.json", Api = "https://api.github.com/repos/";
-        public Func<Uri, bool> Trusted = u => u.Scheme == "https" && u.IsDefaultPort && (u.Host == "github.com" || u.Host == "api.github.com" || u.Host == "ram-ming.github.io" || u.Host.EndsWith(".githubusercontent.com", StringComparison.Ordinal));
+        public string List = "https://darkhorizonproject.com/apps.json", Api = "https://api.github.com/repos/";
+        public Func<Uri, bool> Trusted = u => u.Scheme == "https" && u.IsDefaultPort && (u.Host == "github.com" || u.Host == "api.github.com" || u.Host == "ram-ming.github.io" || u.Host == "darkhorizonproject.com" || u.Host.EndsWith(".githubusercontent.com", StringComparison.Ordinal));
         public int Wait = 15000;
 
         static Net()

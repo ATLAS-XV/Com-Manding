@@ -22,6 +22,6 @@ The [MIT licence](LICENSE) covers the code. It does not give permission to use t
 Only these are official:
 
 - Code and downloads: https://github.com/ATLAS-XV/Com-Manding
-- Website: https://ram-ming.github.io
+- Website: https://darkhorizonproject.com
 
 Questions about the name? Open an [issue](https://github.com/ATLAS-XV/Com-Manding/issues).

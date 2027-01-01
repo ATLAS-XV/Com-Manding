@@ -91,7 +91,8 @@ namespace ComManding
             List<Item> real = Catalog.Read(BuiltIn());
             Ok(real != null && real.Count == 5 && real.All(i => i.Repo.StartsWith("ATLAS-XV/") && i.Line.Contains('|') && i.About.Contains('|')) && real.Count(i => i.Setup) == 2, "the list that comes along makes sense: " + (real == null ? "" : string.Join(", ", real.Select(i => i.Name))));
             Ok(Catalog.Read(List(App())) != null && Catalog.Read(List(App()))[0].Exe == "One-Two.exe", "an app from outside is read");
-            foreach (var bad in new[] { new[] { "ATLAS-XV/One-Two", "evil/One-Two" }, new[] { "ATLAS-XV/One-Two", "ATLAS-XV/../evil/x" }, new[] { "One-Two.exe", "One-Two.bat" }, new[] { "One-Two.exe", "..\\\\x.exe" }, new[] { "https://ram-ming.github.io/one/", "https://evil.example/" }, new[] { "https://ram-ming.github.io/one/", "https://ram-ming.github.io.evil.example/" },
+            Ok(Catalog.Read(List(App("ram-ming.github.io", "darkhorizonproject.com"))) != null, "and its page may be at the new address of the website");
+            foreach (var bad in new[] { new[] { "ATLAS-XV/One-Two", "evil/One-Two" }, new[] { "ATLAS-XV/One-Two", "ATLAS-XV/../evil/x" }, new[] { "One-Two.exe", "One-Two.bat" }, new[] { "One-Two.exe", "..\\\\x.exe" }, new[] { "https://ram-ming.github.io/one/", "https://evil.example/" }, new[] { "https://ram-ming.github.io/one/", "https://ram-ming.github.io.evil.example/" }, new[] { "https://ram-ming.github.io/one/", "https://darkhorizonproject.com.evil.example/" }, new[] { "https://ram-ming.github.io/one/", "https://darkhorizonproject_com/" },
                 new[] { "M1 1h2v2z", "script" }, new[] { "\"One-Two\"", "\"Com-Manding\"" }, new[] { "\"One-Two\"", "\"..\"" }, new[] { "\"One-Two\"", "\"C:\\\\Windows\"" }, new[] { "#112233", "red" }, new[] { "\"program\"", "\"script\"" }, new[] { "\"A|Α\"", "\"A\\u202E|Α\"" } })
                 Ok(Catalog.Read(List(App(bad[0], bad[1]))) == null, "refused in a list: " + bad[1]);
             Ok(Catalog.Read(List(App("ATLAS-XV/", "evil/"), App())).Count == 1 && Catalog.Read(List(App(), App())).Count == 1, "one that makes no sense does not spoil the others, and none is there twice");
@@ -109,8 +110,9 @@ namespace ComManding
         static void Downloads(string dir)
         {
             Net plain = new Net();
-            Ok(new[] { "https://github.com/x", "https://api.github.com/x", "https://release-assets.githubusercontent.com/x", "https://ram-ming.github.io/apps.json" }.All(u => plain.Trusted(new Uri(u))), "places to trust");
-            Ok(!new[] { "http://github.com/x", "https://github.com.evil.example/x", "https://evilgithubusercontent.com/x", "https://github.com:444/x", "https://example.com/", "file:///C:/x" }.Any(u => plain.Trusted(new Uri(u))), "and places not to");
+            Ok(new[] { "https://github.com/x", "https://api.github.com/x", "https://release-assets.githubusercontent.com/x", "https://ram-ming.github.io/apps.json", "https://darkhorizonproject.com/apps.json" }.All(u => plain.Trusted(new Uri(u))), "places to trust");
+            Ok(plain.Trusted(new Uri(plain.List)), "and the list comes from one of them");
+            Ok(!new[] { "http://github.com/x", "https://github.com.evil.example/x", "https://evilgithubusercontent.com/x", "https://github.com:444/x", "http://darkhorizonproject.com/apps.json", "https://darkhorizonproject.com.evil.example/", "https://evil-darkhorizonproject.com/", "https://x.darkhorizonproject.com/", "https://example.com/", "file:///C:/x" }.Any(u => plain.Trusted(new Uri(u))), "and places not to");
 
             Server s = new Server();
             Net n = new Net { Trusted = u => u.Host == "127.0.0.1", Wait = 3000 };

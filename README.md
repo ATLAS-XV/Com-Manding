@@ -48,7 +48,7 @@ If the two differ, delete the file. If they match and you trust this page, choos
 
 ## Privacy
 
-Com-Manding goes online only while it is open: it asks `ram-ming.github.io` for the list of apps and GitHub for their versions, downloads what you choose from GitHub, and takes a newer Com-Manding for itself. Both see your internet address, as with any page you open, and [the privacy statement of GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to both. It sends nothing about you, your PC or the apps you have. There is no account and no tracking.
+Com-Manding goes online only while it is open: it asks our website, `darkhorizonproject.com`, for the list of apps and GitHub for their versions, downloads what you choose from GitHub, and takes a newer Com-Manding for itself. Both see your internet address, as with any page you open, and [the privacy statement of GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to both. It sends nothing about you, your PC or the apps you have. There is no account and no tracking.
 
 On your PC it keeps the language you chose and the last list of apps, in `%LOCALAPPDATA%\Com-Manding`.
 
