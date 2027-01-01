@@ -4,7 +4,7 @@
 
 All apps of ATLAS-XV in one window: get them, keep them up to date and open them, without looking for each one on the website. Free and open source, for Windows 10 and 11. **This is a beta.**
 
-[Ελληνικά](README.el.md) · **[Download Com-Manding-Setup.exe](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [All releases](https://github.com/ATLAS-XV/Com-Manding/releases)
+[Ελληνικά](README.el.md) · **[Download Com-Manding-Setup.exe](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [Website](https://darkhorizonproject.com/com-manding/) · [All releases](https://github.com/ATLAS-XV/Com-Manding/releases)
 
 ![The Com-Manding window: a card for each app with its version and a button, and a large button that updates all of them](pictures/main.png)
 

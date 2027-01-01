@@ -4,7 +4,7 @@
 
 Όλες οι εφαρμογές του ATLAS-XV σε ένα παράθυρο: τις κατεβάζεις, τις κρατάς ενημερωμένες και τις ανοίγεις, χωρίς να ψάχνεις την καθεμία στο site. Δωρεάν και ανοιχτού κώδικα, για Windows 10 και 11. **Είναι beta.**
 
-[English](README.md) · **[Κατέβασε το Com-Manding-Setup.exe](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [Όλες οι εκδόσεις](https://github.com/ATLAS-XV/Com-Manding/releases)
+[English](README.md) · **[Κατέβασε το Com-Manding-Setup.exe](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [Το site](https://darkhorizonproject.com/com-manding/) · [Όλες οι εκδόσεις](https://github.com/ATLAS-XV/Com-Manding/releases)
 
 ![Το παράθυρο του Com-Manding: μια κάρτα για κάθε εφαρμογή με την έκδοσή της και ένα κουμπί, και ένα μεγάλο κουμπί που τις ενημερώνει όλες](pictures/main.el.png)
 
